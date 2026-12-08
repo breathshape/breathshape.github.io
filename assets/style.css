@@ -14,7 +14,7 @@ body { background: var(--night); color: var(--text); font: 300 1.0625rem/1.6 Lex
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; border-radius: 6px; }
 h1, h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
-h1 { font-size: clamp(2.75rem, 8.5vw, 5.25rem); }
+h1 { font-size: clamp(2.5rem, 8.5vw, 5.25rem); }
 h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); }
 p { max-width: 34rem; text-wrap: pretty; }
 svg { display: block; overflow: visible; }
