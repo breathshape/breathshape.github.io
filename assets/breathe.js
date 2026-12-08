@@ -19,7 +19,7 @@
   const [start, live, word, count] = ['start', 'live', 'word', 'count'].map((c) => stage.querySelector('.' + c));
   const stop = document.querySelector('.stop');
   const note = document.querySelector('.note');
-  const firstNote = note.textContent;
+  const section = stage.closest('.try');
   const lap = phases.reduce((t, p) => t + p.s, 0);
   let t0 = 0, frame = 0, phase = -1, hiddenAt = 0, lock = null;
 
@@ -45,8 +45,8 @@
 
   start.addEventListener('click', () => {
     phase = -1; t0 = performance.now();
-    stage.classList.add('running');
-    start.hidden = true; live.hidden = false; stop.hidden = false; note.hidden = true;
+    section.classList.add('running');
+    start.hidden = true; live.hidden = false; stop.hidden = false; note.textContent = '';
     stop.focus({ preventScroll: true });
     keepAwake();
     frame = requestAnimationFrame(draw);
@@ -55,9 +55,9 @@
   stop.addEventListener('click', () => {
     cancelAnimationFrame(frame);
     const rounds = Math.floor((performance.now() - t0) / 1000 / lap);
-    stage.classList.remove('running');
-    start.hidden = false; live.hidden = true; stop.hidden = true; note.hidden = false;
-    note.textContent = rounds ? `You did ${rounds} ${rounds === 1 ? 'round' : 'rounds'}.` : firstNote;
+    section.classList.remove('running');
+    start.hidden = false; live.hidden = true; stop.hidden = true;
+    note.textContent = rounds ? `You did ${rounds} ${rounds === 1 ? 'round' : 'rounds'}.` : '';
     const home = edges[0].getPointAtLength(0);
     dot.setAttribute('cx', home.x); dot.setAttribute('cy', home.y);
     lock?.release(); lock = null;
@@ -65,7 +65,7 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (!stage.classList.contains('running')) return;
+    if (!section.classList.contains('running')) return;
     if (document.hidden) { hiddenAt = performance.now(); cancelAnimationFrame(frame); }
     else { t0 += performance.now() - hiddenAt; keepAwake(); frame = requestAnimationFrame(draw); }
   });
