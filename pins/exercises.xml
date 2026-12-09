@@ -6,7 +6,15 @@
 <description>Breathing exercises you follow around a shape, with free printables.</description>
 <language>en-us</language>
 <atom:link href="https://breathshape.github.io/pins/exercises.xml" rel="self" type="application/rss+xml"/>
-
-
+<lastBuildDate>Thu, 10 Dec 2026 14:00:00 +0000</lastBuildDate>
+<item>
+<title>How to do box breathing (4-4-4-4)</title>
+<link>https://breathshape.github.io/box-breathing/?utm_source=pinterest&amp;utm_medium=social&amp;utm_content=v2-01-box-breathing-diagram</link>
+<description>Box breathing, step by step: in for 4, hold for 4, out for 4, hold for 4 seconds. Start at the dot and follow the square clockwise. Four rounds take about a minute. Breathe along on the page, or get it in the free BreathShape app for iPhone and Android.</description>
+<guid isPermaLink="false">breathshape-pin-v2-01-box-breathing-diagram</guid>
+<pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate>
+<enclosure url="https://breathshape.github.io/pins/v2-01-box-breathing-diagram.png" type="image/png" length="92498"/>
+<media:content url="https://breathshape.github.io/pins/v2-01-box-breathing-diagram.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>
