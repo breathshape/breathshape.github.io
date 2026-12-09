@@ -1,0 +1,28 @@
+# Once a day, puts the pins whose day has come into the Pinterest feeds
+# (pins/exercises.xml, pins/printables.xml) and publishes the site.
+# The queue is .github/pins-queue.json; see .github/release_pins.py.
+name: Release pins
+on:
+  schedule:
+    - cron: '0 14 * * *'   # 14:00 UTC, 17:00 Istanbul
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/release_pins.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- pins; then echo "No new pins today"; exit 0; fi
+          git config user.name "BreathShape"
+          git config user.email "breathshape@users.noreply.github.com"
+          git add pins/*.xml
+          git commit -m "Pins for $(date -u +%F)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
