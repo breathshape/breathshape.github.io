@@ -24,7 +24,11 @@ FEEDS = {'Breathing exercises': 'exercises', 'Breathing printables': 'printables
 today = sys.argv[1] if len(sys.argv) > 1 else datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 queue = json.load(open(os.path.join(HERE, 'pins-queue.json')))['pins']
 for board, feed in FEEDS.items():
-    out = sorted((p for p in queue if p['board'] == board and p['day'] <= today),
+    path = os.path.join(SITE, 'pins', f'{feed}.xml')
+    old = open(path).read() if os.path.exists(path) else ''
+    # A pin once in the feed stays, so a run on an earlier date takes nothing back.
+    out = sorted((p for p in queue if p['board'] == board
+                  and (p['day'] <= today or f'breathshape-pin-{p["id"]}<' in old)),
                  key=lambda p: (p['day'], p['id']), reverse=True)[:KEEP]
     items = []
     for p in out:
@@ -55,8 +59,6 @@ for board, feed in FEEDS.items():
 </channel>
 </rss>
 '''
-    path = os.path.join(SITE, 'pins', f'{feed}.xml')
-    old = open(path).read() if os.path.exists(path) else None
     if xml != old:
         open(path, 'w').write(xml)
     print(f'{feed}.xml: {len(items)} pins up to {today}')
