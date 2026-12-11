@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get BreathShape: breathing you follow around a shape</title>
+<meta name="description" content="BreathShape is a free breathing app for iPhone and Android: breathe in, hold and breathe out as a dot moves around a shape.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://breathshape.github.io/get/">
+<meta name="theme-color" content="#08080f">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=55142ddc">
+<script>(function () {
+  var q = new URLSearchParams(location.search);
+  function tag(name, fallback) {
+    var v = (q.get(name) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+    return v || fallback;
+  }
+  var s = tag('s', 'breathshape-site'), m = tag('m', 'link'), c = tag('c', 'get');
+  var ios = 'https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct='
+    + (s + '-' + m).slice(0, 40) + '&mt=8';
+  var play = 'https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer='
+    + encodeURIComponent('utm_source=' + s + '&utm_medium=' + m + '&utm_campaign=' + c);
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) location.replace(play);
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(ios);
+  else document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('ios').href = ios;
+    document.getElementById('play').href = play;
+  });
+})();</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><img src="../assets/icon.png" alt="" width="32" height="32">BreathShape</a></header>
+<main>
+<div class="home"><div><h1>Breathing you follow around a shape</h1>
+<p class="lead">Breathe in, hold and breathe out as a dot moves around a shape. Box breathing, 4-7-8 and more.</p></div>
+<section class="app"><h2>Get the free app</h2><div class="stores"><a id="ios" class="button" href="https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&amp;ct=website&amp;mt=8" aria-label="Get BreathShape on the App Store">App Store</a><a id="play" class="button quiet" href="https://play.google.com/store/apps/details?id=com.yardang.breathshape&amp;referrer=utm_source%3Dbreathshape-site%26utm_medium%3Dwebsite%26utm_campaign%3Dget" aria-label="Get BreathShape on Google Play">Google Play</a></div>
+<p class="deal">For iPhone and Android. No account or ads.</p>
+<p class="deal"><a href="../">Or try a pattern in your browser</a></p></section></div>
+</main>
+</body>
+</html>
