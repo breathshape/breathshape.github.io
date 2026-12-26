@@ -9,24 +9,38 @@
 <link rel="canonical" href="https://breathshape.github.io/get/">
 <meta name="theme-color" content="#08080f">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=55142ddc">
-<script>(function () {
+<link rel="stylesheet" href="../assets/style.css?v=52d41c08">
+<script>function storeClick(store, campaign) {
+  try {
+    if (navigator.webdriver || /bot|crawl|spider/i.test(navigator.userAgent)) return;
+    var id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return (b + 256).toString(16).slice(1); }).join('');
+    fetch('https://us.i.posthog.com/i/v0/e/', {
+      method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      body: JSON.stringify({ api_key: 'phc_2gG0yeygJ6aFJMiGqAfiWxEvdjV2UhIRHrjLtlWNRCZ', event: 'store_click', distinct_id: id,
+        properties: { page: location.pathname, store: store, campaign: campaign, $host: location.host, $process_person_profile: false,
+          test: /[?&]test=1(&|$)/.test(location.search) || undefined } })
+    }).catch(function () {});
+  } catch (e) { /* never in the way of the store */ }
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-store]');
+  if (a) storeClick(a.dataset.store, a.dataset.campaign);
+});
+(function () {
   var q = new URLSearchParams(location.search);
   function tag(name, fallback) {
     var v = (q.get(name) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
     return v || fallback;
   }
   var s = tag('s', 'breathshape-site'), m = tag('m', 'link'), c = tag('c', 'get');
-  var ios = 'https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct='
-    + (s + '-' + m).slice(0, 40) + '&mt=8';
-  var play = 'https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer='
-    + encodeURIComponent('utm_source=' + s + '&utm_medium=' + m + '&utm_campaign=' + c);
+  var ios = 'https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct={ct}&mt=8'.replace('{ct}', (s + '-' + m).slice(0, 30));
+  var play = 'https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer={referrer}'.replace('{referrer}', encodeURIComponent('utm_source=' + s + '&utm_medium=' + m + '&utm_campaign=' + c));
   var ua = navigator.userAgent;
-  if (/Android/i.test(ua)) location.replace(play);
-  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(ios);
+  if (/Android/i.test(ua)) { storeClick('google_play', c); location.replace(play); }
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { storeClick('app_store', c); location.replace(ios); }
   else document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('ios').href = ios;
-    document.getElementById('play').href = play;
+    var a = document.getElementById('ios'), b = document.getElementById('play');
+    a.href = ios; b.href = play; a.dataset.campaign = b.dataset.campaign = c;
   });
 })();</script>
 </head>
@@ -35,9 +49,10 @@
 <main>
 <div class="home"><div><h1>Wind down with a slow, glowing dot</h1>
 <p class="lead">Follow a slow dot around a shape, stop counting, and let your breathing slow down. 4-7-8, box breathing and more.</p></div>
-<section class="app"><h2>Get the free app</h2><div class="stores"><a id="ios" class="button" href="https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&amp;ct=website&amp;mt=8" aria-label="Get BreathShape on the App Store">App Store</a><a id="play" class="button quiet" href="https://play.google.com/store/apps/details?id=com.yardang.breathshape&amp;referrer=utm_source%3Dbreathshape-site%26utm_medium%3Dwebsite%26utm_campaign%3Dget" aria-label="Get BreathShape on Google Play">Google Play</a></div>
+<section class="app"><h2>Get the free app</h2><div class="stores"><a id="ios" class="button" data-store="app_store" data-campaign="get" href="https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&amp;ct=website&amp;mt=8" aria-label="Get BreathShape on the App Store">App Store</a><a id="play" class="button quiet" data-store="google_play" data-campaign="get" href="https://play.google.com/store/apps/details?id=com.yardang.breathshape&amp;referrer=utm_source%3Dbreathshape-site%26utm_medium%3Dwebsite%26utm_campaign%3Dget" aria-label="Get BreathShape on Google Play">Google Play</a></div>
 <p class="deal">For iPhone and Android. No account or ads.</p>
 <p class="deal"><a href="../">Or try a pattern in your browser</a></p></section></div>
 </main>
+<footer class="foot"><p>When you tap a store button, we count the tap: the page, the store and your country, which is worked out from your IP address. We don’t store the address. No cookies, and nothing that says who you are. <a href="../privacy/">Privacy policy</a></p></footer>
 </body>
 </html>

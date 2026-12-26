@@ -94,6 +94,8 @@ button:hover, .button:hover { background: #b9b3ff; }
 .home + .more ul { margin-top: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 42%), 1fr)); }
 .home + .more svg { width: min(100%, 9rem); height: auto; }
 
+.foot { padding: 2rem var(--gutter) 2.5rem; color: var(--soft); font-size: .875rem; }
+
 @media (max-width: 55.99rem) {
   .try.running .app { visibility: hidden; }
 }

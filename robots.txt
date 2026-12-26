@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://breathshape.github.io/sitemap.xml
