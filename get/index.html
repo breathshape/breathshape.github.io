@@ -28,6 +28,17 @@ document.addEventListener('click', function (e) {
 });
 (function () {
   var q = new URLSearchParams(location.search);
+  function links(ios, play, c) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.getElementById('ios'), b = document.getElementById('play');
+      a.href = ios; b.href = play; a.dataset.campaign = b.dataset.campaign = c;
+    });
+  }
+  if (q.has('from')) {
+    var from = q.get('from').toLowerCase(), places = {"youtube": ["https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct=youtube&mt=8", "https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dprofile"], "instagram": ["https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct=instagram&mt=8", "https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dprofile"], "tiktok": ["https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct=tiktok&mt=8", "https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer=utm_source%3Dtiktok%26utm_medium%3Dsocial%26utm_campaign%3Dprofile"], "pinterest": ["https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct=pinterest&mt=8", "https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer=utm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dprofile"], "website": ["https://apps.apple.com/app/apple-store/id6843123440?pt=129931551&ct=website&mt=8", "https://play.google.com/store/apps/details?id=com.yardang.breathshape&referrer=utm_source%3Dwebsite%26utm_medium%3Dsocial%26utm_campaign%3Dprofile"]};
+    if (Object.prototype.hasOwnProperty.call(places, from)) links(places[from][0], places[from][1], from + '-profile');
+    return;
+  }
   function tag(name, fallback) {
     var v = (q.get(name) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
     return v || fallback;
@@ -38,10 +49,7 @@ document.addEventListener('click', function (e) {
   var ua = navigator.userAgent;
   if (/Android/i.test(ua)) { storeClick('google_play', c); location.replace(play); }
   else if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { storeClick('app_store', c); location.replace(ios); }
-  else document.addEventListener('DOMContentLoaded', function () {
-    var a = document.getElementById('ios'), b = document.getElementById('play');
-    a.href = ios; b.href = play; a.dataset.campaign = b.dataset.campaign = c;
-  });
+  else links(ios, play, c);
 })();</script>
 </head>
 <body>
