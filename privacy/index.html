@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreathShape — Privacy Policy</title>
+    <link rel="canonical" href="https://breathshape.github.io/privacy/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0A0A12;
+            color: #c8c8d4;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            line-height: 1.8;
+            padding: 3rem 1.5rem;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #6C5CE7;
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .last-updated {
+            color: #555568;
+            font-size: 0.85rem;
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #e0e0ec;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #e0e0ec;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        ul {
+            margin: 0 0 1rem 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        strong {
+            font-weight: 500;
+            color: #e0e0ec;
+        }
+
+        a {
+            color: #6C5CE7;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #1a1a2e;
+            color: #444458;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="subtitle">BreathShape</p>
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated: December 26, 2026</p>
+
+        <p>BreathShape is a breathing app made by Yardang ("we", "us", "our"). This policy explains what the app sends off your phone, who receives it and why, and what stays on your phone.</p>
+
+        <h2>The short version</h2>
+        <ul>
+            <li>There's no account to create. We never ask for your name, email, or phone number.</li>
+            <li>Your session history, custom patterns, and settings stay on your phone.</li>
+            <li>The app sends anonymous usage events to PostHog, and purchase records to RevenueCat, which passes them on to PostHog.</li>
+            <li>From version 1.4.2 the app doesn't use the microphone. In earlier versions, Breath Detect uses it on your phone only, and the audio is never sent anywhere.</li>
+            <li>On iPhone and iPad, if you turn it on, the app saves your sessions to Apple Health. It never reads anything from it.</li>
+            <li>No ads in the app, no advertising ID, no tracking across other apps or websites, and we never sell data.</li>
+        </ul>
+
+        <h2>What the app sends, and why</h2>
+
+        <h3>Usage analytics (PostHog)</h3>
+        <p>To learn which features people use and where the app can improve, BreathShape sends short usage events to PostHog:</p>
+        <ul>
+            <li>The app being opened, closed, installed, or updated</li>
+            <li>Which screen of the app is open (for example Home, History, Settings, or the upgrade screen), each time you move to another one</li>
+            <li>The question the app asks when it is first opened, with the answer (fall asleep, calm down when stressed, cool off when angry, focus, or just looking around; versions before 1.4.2 offered calm down, wind down for sleep, focus, wake up, or skipping it), and whether you set up Breath Detect then. From version 1.4.2, the answer is also sent with every later event, so we can tell what people who came for each reason use</li>
+            <li>A breathing pattern being chosen, with the pattern's name and which button chose it (Start, a pattern in a list or in your history, that first question, or the evening suggestion above Start). For Start, also whether you set it to always open that pattern. For patterns you create, the app sends only the word "Custom", never the name you gave it.</li>
+            <li>A session starting, with the pattern's name, its shape, the length of one breathing cycle, and the hour on your phone's clock when it started (for example 23, for between 11 PM and midnight); the session's end carries that hour too. For a night mode session, both also say that it was night mode, which guide you picked to follow it with your eyes closed (ocean waves, rain, wind, a bell, or the waves and a bell; from December 20, 2026, also an oscillating fan, rain on a tent, a stream, a purr, or a campfire), whether it slowed down or followed a pattern (a built-in pattern's name, or just that it was your own), the breathing pace it slows to, and whether it was a further round you started after one ended</li>
+            <li>A session ending, with how many seconds and cycles you practiced, whether you reached the pattern's recommended number of cycles, whether you finished at least one cycle, and whether the session was saved to your history; how it ended (you ended it, it ended by itself at its length, or the app was closed during it); whether any of it played on with your phone locked or another app in front (from version 1.4.3); the length you chose for it (the recommended length, or a number of minutes); and the pace you chose for it (normal, or slower or faster). From version 1.4.4, a session's start and end also carry which of the app's sounds was on, whether a bell or vibration marked each step, and how long the session was set to run. Also whether Breath Detect was on and, if it was, the breath match percentage the app showed you (or why it couldn't give one: the session was too short, or it couldn't hear your breathing), whether it listened for you breathing in, and whether this was the first session after that first question</li>
+            <li>Your one free session with the Ocean waves sound starting and ending, with how many seconds the sound played and whether that used up the free session (from version 1.4.4)</li>
+            <li>The Breath Detect setup closing, with whether it heard you breathe out and breathe in, how much louder than the room your breath was (two numbers in decibels), how many times you tried, whether the microphone couldn't be started, and whether it was part of the first-run setup</li>
+            <li>A breath hold ending, with how many seconds it lasted, whether it was longer than your best, and how many holds are saved on the device</li>
+            <li>The upgrade screen being opened, with which button opened it, which of its layouts and which set of prices it showed (a label we give each change of prices, such as "2026-12-v3", the same for everyone), whether it offered a free trial, and whether its prices loaded; which plan you tap there (yearly or lifetime, and in earlier versions monthly), and in earlier versions whether you opened its list of all plans; its buy button being tapped, and whether the store's purchase window was then closed without buying or failed, with the store's error code; and the upgrade screen being closed or used to buy or restore Pro, with the plan bought and whether it began a free trial</li>
+        </ul>
+        <p>Each event also carries basic device information: the device's make and model, its operating system (Android or iOS) and version, app version, language, time zone, screen size, network type (Wi-Fi or mobile data), and, on Android, the mobile carrier name, along with the screen of the app it was sent from. Events are tied to a random ID that the app creates when it is installed. That ID is not linked to your name, email, Google or Apple account, or advertising ID, and reinstalling the app creates a new one. We don't record what's on your screen.</p>
+
+        <h3>Purchases (RevenueCat, the App Store and Google Play)</h3>
+        <p>When you buy BreathShape Pro, the App Store (on iPhone and iPad) or Google Play (on Android) handles the payment. We never see your card or payment details. RevenueCat checks your purchase with the store so the app can unlock Pro and restore it on a new device. RevenueCat receives what you bought and when, your subscription's status and renewal dates, your store's country and currency, basic device information, and a random ID the app creates for this purpose. We also use these records to see how many people buy Pro. RevenueCat passes them on to PostHog (a purchase, a free trial starting, ending or becoming a paid subscription, a renewal, a cancellation, and the price), tied to the random ID of the app's usage events rather than to you, so we can see which parts of the app lead people to Pro and how many free trials become subscriptions.</p>
+        <p>On iPhone and iPad, the app also gives RevenueCat a one-time code from Apple, which RevenueCat uses to ask Apple whether you installed BreathShape after tapping one of our ads in the App Store. If you did, Apple says which ad campaign, ad group, and search keyword it was, and we use that to see whether our ads lead to people buying Pro. Apple's answer doesn't include your name, your Apple account, or an advertising ID, and it isn't used to follow you across other apps or websites.</p>
+
+        <h3>Checking for a new version (the App Store and Google Play)</h3>
+        <p>When you open the app, it asks the store whether a newer version of BreathShape is out, so it can offer you the update. On iPhone and iPad it asks Apple's App Store, sending only BreathShape's App Store ID. On Android it asks Google Play, through the Google Play app on your phone. Nothing about you or how you use the app is sent with it.</p>
+
+        <h3>The BreathShape website</h3>
+        <p>When you tap a store button on breathshape.github.io, or a link of ours there sends you on to your store, the site sends one event to PostHog: which page it was, which store, the name of the link's campaign (such as the page or the pin it came from), the site's address, and the time. PostHog works out your country from your IP address, adds it to the event, and then discards the IP address without storing it. The site sets no cookies, stores nothing in your browser for this, and doesn't record who you are: PostHog needs an ID on every event, so each tap gets a new random one that isn't used again. It isn't connected to the app or to the app's random ID. We use this to see which pages lead people to the app. GitHub hosts the site and, like most web hosts, logs visitors' IP addresses for security. We don't have access to those logs.</p>
+
+        <h3>Your IP address and location</h3>
+        <p>Like any internet connection, PostHog, RevenueCat, and the store asked for a new version see your device's IP address when the app contacts them. We've set PostHog not to store it and, for the app, not to use it to estimate your location. For a tap on a store button on our website, PostHog uses it once to work out the country, as described above. RevenueCat doesn't use it to collect your location either. The app never asks for your location.</p>
+
+        <h2>Microphone (Breath Detect)</h2>
+        <p>From version 1.4.2 the app has no Breath Detect, doesn't ask for the microphone, and never uses it. The rest of this section is about earlier versions.</p>
+        <p>Breath Detect is optional and off until you turn it on, and your device asks for your permission before the app can use the microphone. While Breath Detect is on, the app measures how loud your breathing is to tell when you breathe in and out. To do that, it writes the sound to a temporary file in the app's private storage on your phone, and deletes the file when Breath Detect stops. The audio is never sent anywhere, and no one listens to it. The only things about it the app sends are the numbers listed above: your breath match percentage and, from the setup, how much louder than the room your breath was. You can turn Breath Detect off at any time, or remove the microphone permission in your phone's settings.</p>
+
+        <h2>Apple Health</h2>
+        <p>On iPhone and iPad, saving sessions to Apple Health is optional and off until you turn it on in the app's Settings, and your device asks for your permission first. While it's on, the app adds each session you save there as Mindful Minutes: when it started and how long you breathed. If you delete a session in the app, the app deletes it there too. The app writes only this one kind of data and never reads anything from Apple Health. Nothing from it, and nothing the app writes to it, is sent to us, to PostHog or RevenueCat, or to anyone else, and none of it is used for advertising. You can turn it off in the app's Settings at any time, take back the permission in the Health app, and delete the sessions there. The Android app doesn't connect to Health Connect or any other health service.</p>
+
+        <h2>What stays on your phone</h2>
+        <p>Your session history, totals and streak, breath hold times, custom patterns (including their names), and settings are stored only on your phone. They are never sent to us or to anyone else. The usage events described above are sent separately and contain only what is listed there.</p>
+
+        <h2>What we don't collect</h2>
+        <p>We don't collect your name, email address, phone number, contacts, photos, files, or location, and we don't use your advertising ID. BreathShape has no ads and doesn't track you across other apps or websites.</p>
+
+        <h2>Who receives data</h2>
+        <p>Only the services that run the app for us. They handle the data on our behalf and under their own privacy policies:</p>
+        <ul>
+            <li><strong>PostHog</strong>, for usage analytics, on servers in the United States. <a href="https://posthog.com/privacy">PostHog Privacy Policy</a></li>
+            <li><strong>RevenueCat</strong>, for purchases and subscriptions. <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a></li>
+            <li><strong>Apple</strong>, for payments on iPhone and iPad, and to check for a new version. <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></li>
+            <li><strong>Google Play</strong>, for payments on Android, and to check for a new version. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+        </ul>
+        <p>We don't sell your data, and we don't share it with advertisers, data brokers, or anyone else.</p>
+
+        <h2>How long data is kept</h2>
+        <p>PostHog deletes usage events after one year. RevenueCat keeps purchase records for as long as they're needed to keep Pro working on your devices and for our accounting. Data on your phone stays there until you delete it.</p>
+
+        <h2>Security</h2>
+        <p>Everything the app sends to PostHog and RevenueCat is encrypted in transit over HTTPS.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+            <li>Delete a single session in History by swiping it left, or delete your whole history from the menu in History.</li>
+            <li>Turn off saving to Apple Health in the app's Settings. Sessions already saved there stay until you delete them there.</li>
+            <li>Uninstalling the app removes everything stored on your phone. On Android, clearing the app's storage in your phone's settings does the same.</li>
+            <li>Usage events and purchase records are tied only to random IDs, not to who you are, so we can't look them up by your name or email. If you have a question about them, email us.</li>
+        </ul>
+
+        <h2>Children</h2>
+        <p>BreathShape is meant for adults and is not directed at children under 13. We don't knowingly collect information from children.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>When the app's data practices change, we'll update this page and the date at the top.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy or the app's data practices: <a href="mailto:yardangdev@gmail.com">yardangdev@gmail.com</a></p>
+
+        <div class="footer">
+            <p>&copy; 2026 Yardang. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

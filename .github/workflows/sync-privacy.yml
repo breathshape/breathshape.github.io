@@ -1,0 +1,34 @@
+# Once a day, takes the published privacy policy again, so /privacy/ is always
+# the same page as the one the app and the stores link to. Its address is in
+# the POLICY_SOURCE_URL secret. Run by hand after publishing a new policy.
+name: Sync privacy policy
+on:
+  schedule:
+    - cron: '40 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the published policy
+        env:
+          SOURCE: ${{ secrets.POLICY_SOURCE_URL }}
+        run: |
+          curl -fsS --retry 3 -o policy.html "$SOURCE"
+          grep -q '<h1>Privacy Policy</h1>' policy.html && grep -q '</html>' policy.html
+          mkdir -p privacy && mv policy.html privacy/index.html
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add privacy/index.html
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "BreathShape"
+          git config user.email "breathshape@users.noreply.github.com"
+          git commit -m "Privacy policy: the published text"
+          git pull --rebase && git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
