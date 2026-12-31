@@ -1,0 +1,39 @@
+/* The timer pages (build.py, timer_page): on top of style.css. */
+.timer h1 { font-size: clamp(2rem, 7.6vw, 4.25rem); }
+.timer .try { grid-template-areas: "title" "stage" "controls" "after" "what"; }
+.stage { color: var(--in); }
+.stage[data-kind=hold] { color: var(--hold); } .stage[data-kind=out] { color: var(--out); }
+/* The dot glows in the color of its part of the breath, as in the app. */
+.dot { fill: #fff; stroke: currentColor; stroke-width: 7; }
+
+.controls { grid-area: controls; display: grid; justify-items: center; align-content: start; gap: .6rem; min-height: 5.75rem; }
+.lengths { border: 0; padding: 0; min-width: 0; display: flex; gap: .5rem; }
+.lengths legend { float: left; width: 100%; text-align: center; color: var(--soft); font-size: .9375rem; margin-bottom: .45rem; }
+.lengths { flex-wrap: wrap; justify-content: center; }
+.lengths label { position: relative; cursor: pointer; }
+.lengths input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.lengths span { display: block; padding: .8rem 1.15rem; border-radius: 999px; line-height: 1.2; font-weight: 500; box-shadow: inset 0 0 0 2px #45435f; }
+.lengths label:hover span { background: #1b1a2c; }
+.lengths input:checked + span { box-shadow: inset 0 0 0 2px var(--violet); background: #211f3a; }
+.lengths input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 4px; }
+.timer .stop { grid-area: auto; }
+.round { color: var(--soft); font-variant-numeric: tabular-nums; }
+
+.after { grid-area: after; justify-self: center; text-align: center; scroll-margin-bottom: 1rem; }
+.after .did { font-weight: 500; }
+.after .line { color: var(--soft); margin-top: .15rem; }
+.after .stores { justify-content: center; margin-top: .8rem; }
+.after .stores .button, .get .stores .button { flex: 0 1 auto; min-width: 9.5rem; }
+
+.faq { padding: 3rem var(--gutter) 4.5rem; }
+.faq h3 { font-weight: 500; font-size: 1.1875rem; margin-top: 1.75rem; }
+.faq p { color: var(--soft); margin-top: .35rem; }
+.get { padding: 0 var(--gutter) 4rem; }
+
+@media (min-width: 56rem) {
+  .timer .try { grid-template-rows: auto auto 1fr auto; padding-bottom: 4rem;
+    grid-template-areas: "title stage" "what stage" "after stage" ". controls"; }
+  .timer .after { justify-self: start; align-self: start; text-align: left; margin-top: 1.5rem; }
+  .timer .after .stores { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .running .edge { transition: none; } }
