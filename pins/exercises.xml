@@ -6,7 +6,16 @@
 <description>Breathing exercises you follow around a shape, with free printables.</description>
 <language>en-us</language>
 <atom:link href="https://breathshape.github.io/pins/exercises.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 14:00:00 +0000</lastBuildDate>
+<item>
+<title>Breathe with the fireworks: a quiet New Year&#x27;s Eve</title>
+<link>https://breathshape.github.io/get/?s=pinterest&amp;m=pin&amp;c=ny-04-fireworks</link>
+<description>A quiet way into the New Year: breathe in as the firework climbs, and out as it falls. BreathShape gives you a dot to follow the rest of the year. Free on iPhone and Android, with no account.</description>
+<guid isPermaLink="false">breathshape-pin-ny-04-fireworks</guid>
+<pubDate>Thu, 31 Dec 2026 14:00:00 +0000</pubDate>
+<enclosure url="https://breathshape.github.io/pins/ny-04-fireworks.png" type="image/png" length="1040740"/>
+<media:content url="https://breathshape.github.io/pins/ny-04-fireworks.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
 <title>Deep relaxation breathing before the family dinner</title>
 <link>https://breathshape.github.io/deep-relaxation/?utm_source=pinterest&amp;utm_medium=social&amp;utm_content=v2-40-deep-relaxation-situation</link>
@@ -537,15 +546,6 @@
 <pubDate>Sun, 13 Dec 2026 14:00:00 +0000</pubDate>
 <enclosure url="https://breathshape.github.io/pins/v3-04-situation-night.png" type="image/png" length="88812"/>
 <media:content url="https://breathshape.github.io/pins/v3-04-situation-night.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-<title>16 seconds of box breathing: follow the dot</title>
-<link>https://breathshape.github.io/get/?s=pinterest&amp;m=pin&amp;c=v3-03-number-16-seconds</link>
-<description>One round of box breathing takes 16 seconds: in 4, hold 4, out 4, hold 4. Follow a dot around a square and breathe with it. Repeat for a minute or longer. Tap to get BreathShape, free on iPhone and Android.</description>
-<guid isPermaLink="false">breathshape-pin-v3-03-number-16-seconds</guid>
-<pubDate>Sun, 13 Dec 2026 14:00:00 +0000</pubDate>
-<enclosure url="https://breathshape.github.io/pins/v3-03-number-16-seconds.png" type="image/png" length="100253"/>
-<media:content url="https://breathshape.github.io/pins/v3-03-number-16-seconds.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>
