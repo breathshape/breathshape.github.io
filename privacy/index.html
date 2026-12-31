@@ -103,7 +103,7 @@
     <div class="container">
         <p class="subtitle">BreathShape</p>
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: December 30, 2026</p>
+        <p class="last-updated">Last updated: December 31, 2026</p>
 
         <p>BreathShape is a breathing app made by Yardang ("we", "us", "our"). This policy explains what the app sends off your phone, who receives it and why, and what stays on your phone.</p>
 
@@ -143,7 +143,9 @@
         <p>When you open the app, it asks the store whether a newer version of BreathShape is out, so it can offer you the update. On iPhone and iPad it asks Apple's App Store, sending only BreathShape's App Store ID. On Android it asks Google Play, through the Google Play app on your phone. Nothing about you or how you use the app is sent with it.</p>
 
         <h3>The BreathShape website</h3>
-        <p>When you tap a store button on breathshape.github.io, or a link of ours there sends you on to your store, the site sends one event to PostHog: which page it was, which store, the name of the link's campaign (such as the page or the pin it came from), the site's address, and the time. PostHog works out your country from your IP address, adds it to the event, and then discards the IP address without storing it. The site sets no cookies, stores nothing in your browser for this, and doesn't record who you are: PostHog needs an ID on every event, so each tap gets a new random one that isn't used again. It isn't connected to the app or to the app's random ID. We use this to see which pages lead people to the app. GitHub hosts the site and, like most web hosts, logs visitors' IP addresses for security. We don't have access to those logs.</p>
+        <p>When you tap a store button on breathshape.github.io, or a link of ours there sends you on to your store, the site sends one event to PostHog: which page it was, which store, the name of the link's campaign (such as the page or the pin it came from), the site's address, and the time. PostHog works out your country from your IP address, adds it to the event, and then discards the IP address without storing it.</p>
+        <p>Our breathing timer pages also send an event when the page opens, when you start a session (with the length you chose), and when a session finishes (with its length and number of rounds). Each comes with the page, the site's address, and the time. PostHog discards the IP address of these events too, and doesn't work out a country for them.</p>
+        <p>The site sets no cookies, stores nothing in your browser for this, and doesn't record who you are. PostHog needs an ID on every event. On a timer page, that's a random ID made when the page opens and gone when you close or reload it, so we can tell that a visit, a session, and a tap belong together. On every other page, each tap gets a new random ID that isn't used again. None of it is connected to the app or to the app's random ID. We use this to see which pages people use and which lead them to the app. GitHub hosts the site and, like most web hosts, logs visitors' IP addresses for security. We don't have access to those logs.</p>
 
         <h3>Your IP address and location</h3>
         <p>Like any internet connection, PostHog, RevenueCat, and the store asked for a new version see your device's IP address when the app contacts them. We've set PostHog not to store it and, for the app, not to use it to estimate your location. For a tap on a store button on our website, PostHog uses it once to work out the country, as described above. RevenueCat doesn't use it to collect your location either. The app never asks for your location.</p>
