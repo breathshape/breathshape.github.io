@@ -1,7 +1,8 @@
-// A timed session on a pattern page: one edge per part of the breath, the dot
-// moving at an even pace, like a session in the app. It ends by itself, on a
+// A timed session on a pattern page, moving like one in the app: one edge per
+// part of the breath, the dot slowing into each corner, the lungs filling and
+// emptying behind the countdown (either can be switched off). It ends by itself, on a
 // full round. Pauses while the page is hidden. With reduced motion the dot
-// doesn't travel: it steps from corner to corner.
+// doesn't travel: it steps from corner to corner, and the lungs step with it.
 (() => {
   const script = document.currentScript;
   const $ = (s, el = document) => el.querySelector(s);
@@ -41,9 +42,11 @@
 
   const stage = $('.stage');
   const phases = JSON.parse(stage.dataset.phases);
-  const edges = [...stage.querySelectorAll('.edge')].reverse(); // drawn last to first
-  const [start, live, word, secs] = ['.start', '.live', '.word', '.count'].map((c) => $(c, stage));
-  const [section, lengths, stop, round, after, did] = ['.try', '.lengths', '.stop', '.round', '.after', '.did'].map((c) => $(c));
+  const edges = [...stage.querySelectorAll('.track')];
+    const [section, word, secs, lengths, start, stop, round, after, did, line] =
+    ['.try', '.word', '.count', '.lengths', '.start', '.stop', '.round', '.after', '.did', '.line'].map((c) => $(c));
+  const [lungs, lungLine, lungSwitch, countSwitch] = ['.lungs', '#lung-line', '.show-lungs', '.show-count'].map((c) => $(c));
+  const unit = Number(lungs.dataset.unit);
   const lap = phases.reduce((t, p) => t + p.s, 0);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let t0 = 0, frame = 0, phase = -1, hiddenAt = 0, lock = null, minutes = 1, rounds = 0;
@@ -55,9 +58,44 @@
     } catch { /* not allowed: fine */ }
   };
 
+  // How far along its edge the dot is, [t] of the way through the part in time:
+  // over 0.2 seconds at each end it slows to a stop on the corner and picks up
+  // again (walkedAlong in the app's breathing_pattern.dart).
+  function walked(i, t) {
+    const e = Math.min(0.2 / phases[i].s, 1 / 6), speed = 1 / (1 - e);
+    if (t < e) return speed * t * t / (2 * e);
+    if (t > 1 - e) return 1 - speed * (1 - t) * (1 - t) / (2 * e);
+    return speed * (t - e / 2);
+  }
+
+  // How full the lungs are, 0 to 1 (lungFullness in the same file). Parts of
+  // the same kind in a row share one breath; a hold stays where the last one ended.
+  function fullness(i, t) {
+    const at = (k) => phases[(k + phases.length) % phases.length];
+    let k = i;
+    while (at(k).k === 'hold') k--;
+    if (k !== i) return at(k).k === 'in' ? 1 : 0;
+    let before = 0, total = 0, first = i;
+    while (first > 0 && phases[first - 1].k === phases[i].k) first--;
+    for (let j = first; j < phases.length && phases[j].k === phases[i].k; j++) {
+      if (j < i) before += phases[j].s;
+      total += phases[j].s;
+    }
+    const full = (before + phases[i].s * (0.5 - 0.5 * Math.cos(Math.PI * t))) / total;
+    return phases[i].k === 'in' ? full : 1 - full;
+  }
+
+  // Empty lungs are 62% of full ones, and a little fainter (lung_glyph.dart).
+  function breathe(full) {
+    const scale = unit * (0.62 + 0.38 * full);
+    lungs.setAttribute('transform', `scale(${scale})`);
+    lungs.setAttribute('stroke-opacity', (130 + 50 * full) / 255);
+    lungLine.setAttribute('gradientTransform', `scale(${1 / scale})`); // the colors stay put
+  }
+
   function place(i, part) {
     const pt = edges[i].getPointAtLength(edges[i].getTotalLength() * part);
-    stage.querySelectorAll('.dot, .halo').forEach((c) => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+    stage.querySelectorAll('.dot, .core, .halo').forEach((c) => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
   }
 
   function draw(now) {
@@ -67,12 +105,13 @@
     while (into >= phases[i].s) into -= phases[i++].s;
     if (i !== phase) {
       phase = i;
-      edges.forEach((e, k) => e.classList.toggle('now', k === i));
       word.textContent = phases[i].w;
-      stage.dataset.kind = phases[i].k;
+      section.dataset.kind = phases[i].k;
       round.textContent = `Round ${Math.floor(t / lap) + 1} of ${rounds}`;
     }
-    place(i, still.matches ? 0 : into / phases[i].s);
+    const part = into / phases[i].s;
+    place(i, still.matches ? 0 : walked(i, part));
+    breathe(fullness(i, still.matches ? 1 : part));
     secs.textContent = Math.ceil(phases[i].s - into);
     frame = requestAnimationFrame(draw);
   }
@@ -82,8 +121,9 @@
     rounds = Math.ceil(minutes * 60 / lap); // the round under way is finished
     phase = -1; t0 = performance.now();
     section.classList.add('running');
-    start.hidden = lengths.hidden = after.hidden = true;
-    live.hidden = stop.hidden = round.hidden = false;
+    start.hidden = lengths.hidden = line.hidden = true;
+    after.classList.remove('done');
+    stop.hidden = round.hidden = false;
     did.textContent = '';
     stop.focus({ preventScroll: true });
     keepAwake();
@@ -95,19 +135,31 @@
     cancelAnimationFrame(frame);
     const done = finished ? rounds : Math.floor((performance.now() - t0) / 1000 / lap);
     section.classList.remove('running');
-    live.hidden = stop.hidden = round.hidden = true;
+    stop.hidden = round.hidden = true;
     start.hidden = lengths.hidden = false;
     start.textContent = 'Go again';
-    delete stage.dataset.kind;
+    delete section.dataset.kind;
+    word.textContent = '';
+    secs.textContent = phases[0].s;
     place(0, 0);
+    breathe(0);
     lock?.release(); lock = null;
     start.focus({ preventScroll: true });
     if (finished) count('web_session_completed', { minutes, rounds });
     if (!done) return;
-    after.hidden = false;
+    line.hidden = false;
+    after.classList.add('done');
     did.textContent = `You did ${done} ${done === 1 ? 'round' : 'rounds'}.`;
     after.scrollIntoView({ block: 'nearest' }); // only moves if it's off the screen
   }
+
+  // Not remembered: the page keeps nothing in the browser.
+  for (const [input, shown] of [[lungSwitch, lungs], [countSwitch, secs]]) {
+    const show = () => shown.toggleAttribute('hidden', !input.checked);
+    input.addEventListener('change', show);
+    show(); // a browser can bring a switch back as it was left
+  }
+  breathe(0);
 
   start.addEventListener('click', begin);
   stop.addEventListener('click', () => end(false));

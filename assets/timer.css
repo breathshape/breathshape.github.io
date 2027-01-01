@@ -1,14 +1,29 @@
 /* The timer pages (build.py, timer_page): on top of style.css. */
 .timer h1 { font-size: clamp(2rem, 7.6vw, 4.25rem); }
-.timer .try { grid-template-areas: "title" "stage" "controls" "after" "what"; }
-.stage { color: var(--in); }
-.stage[data-kind=hold] { color: var(--hold); } .stage[data-kind=out] { color: var(--out); }
-/* The dot glows in the color of its part of the breath, as in the app. */
-.dot { fill: #fff; stroke: currentColor; stroke-width: 7; }
+.timer .try { grid-template-areas: "title" "stage" "controls" "after" "what"; row-gap: .5rem; --phase: var(--in); }
+.try[data-kind=hold] { --phase: var(--hold); } .try[data-kind=out] { --phase: var(--out); }
 
-.controls { grid-area: controls; display: grid; justify-items: center; align-content: start; gap: .6rem; min-height: 5.75rem; }
-.lengths { border: 0; padding: 0; min-width: 0; display: flex; gap: .5rem; }
-.lengths legend { float: left; width: 100%; text-align: center; color: var(--soft); font-size: .9375rem; margin-bottom: .45rem; }
+/* The session, as the app draws it: what to do above the shape, the countdown
+   in it. Two pictures on top of each other (patterns.py, app_svg). */
+.session { grid-area: stage; display: grid; justify-items: center; gap: 1.25rem; }
+.timer .word { min-height: 1.5rem; line-height: 1.5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--phase); }
+.timer .stage { grid-area: auto; width: min(100%, 30rem, 38svh); container-type: inline-size; color: var(--phase); }
+.stage .moving { position: absolute; inset: 0; }
+.stage .shape { will-change: transform; } /* its own layer: the blur is drawn once */
+.timer .count { font-size: 4.25rem; font-size: 22cqw; }
+.dot { fill: #fff; } .core { fill: currentColor; }
+
+.controls { grid-area: controls; display: grid; justify-items: center; align-content: start; gap: .5rem; margin-top: .75rem; }
+.controls > button { min-width: 9.5rem; }
+.under { min-height: 2.75rem; display: grid; place-items: center; }
+.switches { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.1rem; font-size: .9375rem; }
+.switch { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; min-height: 2.5rem; cursor: pointer; color: var(--soft); }
+.switch input { appearance: none; -webkit-appearance: none; margin: 0; width: 2.75rem; height: 1.6rem; border-radius: 999px; background: #45435f; position: relative; cursor: pointer; transition: background .15s; }
+.switch input::before { content: ""; position: absolute; left: .2rem; top: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked { background: #6c5ce7; }
+.switch input:checked::before { transform: translateX(1.15rem); }
+.lengths { position: relative; border: 0; padding: 0; min-width: 0; display: flex; gap: .5rem; }
+.lengths legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lengths { flex-wrap: wrap; justify-content: center; }
 .lengths label { position: relative; cursor: pointer; }
 .lengths input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -22,7 +37,11 @@
 .after { grid-area: after; justify-self: center; text-align: center; scroll-margin-bottom: 1rem; }
 .after .did { font-weight: 500; }
 .after .line { color: var(--soft); margin-top: .15rem; }
-.after .stores { justify-content: center; margin-top: .8rem; }
+.after .stores { justify-content: center; margin-top: 0; }
+.after.done .stores { margin-top: .8rem; }
+/* Calmer than Start and Stop until a session is done. */
+.after:not(.done) .button { background: #211f3a; color: var(--text); box-shadow: none; }
+.after:not(.done) .button:hover { background: #2d2a4d; }
 .after .stores .button, .get .stores .button { flex: 0 1 auto; min-width: 9.5rem; }
 
 .faq { padding: 3rem var(--gutter) 4.5rem; }
@@ -30,10 +49,13 @@
 .faq p { color: var(--soft); margin-top: .35rem; }
 .get { padding: 0 var(--gutter) 4rem; }
 
+/* Both switches on one line on a 360-pixel phone. */
+@media (max-width: 24rem) { .switches { column-gap: .7rem; font-size: .875rem; } .switch { gap: .4rem; } }
 @media (min-width: 56rem) {
+  .timer .stage { width: min(100%, 52svh); }
   .timer .try { grid-template-rows: auto auto 1fr auto; padding-bottom: 4rem;
     grid-template-areas: "title stage" "what stage" "after stage" ". controls"; }
   .timer .after { justify-self: start; align-self: start; text-align: left; margin-top: 1.5rem; }
   .timer .after .stores { justify-content: flex-start; }
 }
-@media (prefers-reduced-motion: reduce) { .running .edge { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .switch input, .switch input::before { transition: none; } }
