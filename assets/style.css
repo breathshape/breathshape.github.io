@@ -19,7 +19,6 @@ h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); }
 p { max-width: 34rem; text-wrap: pretty; }
 svg { display: block; overflow: visible; }
 
-.edge.in { stroke: var(--in); } .edge.hold { stroke: var(--hold); } .edge.out { stroke: var(--out); }
 .t-in { color: var(--in); } .t-hold { color: var(--hold); } .t-out { color: var(--out); }
 .dot { fill: #fff; }
 
@@ -41,8 +40,6 @@ svg { display: block; overflow: visible; }
 .stage[data-shape=down] .center { padding-bottom: 16%; }
 .word { font-size: clamp(1.1rem, 4.6vw, 1.6rem); font-weight: 500; }
 .count { font-size: clamp(3.25rem, 14vw, 5.5rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
-.running .edge { opacity: .28; transition: opacity .25s; }
-.running .edge.now { opacity: 1; }
 .what { grid-area: what; margin-top: .75rem; }
 .timing { font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
 .timing span { white-space: nowrap; }
@@ -51,8 +48,6 @@ svg { display: block; overflow: visible; }
 .stop { grid-area: app; place-self: center; z-index: 1; }
 
 .app h2 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); letter-spacing: -.025em; }
-.app .note { font-weight: 500; margin-bottom: .35rem; }
-.app .note:empty { display: none; }
 .app .deal { color: var(--soft); margin-top: .7rem; font-size: 1rem; }
 .stores { display: flex; gap: .75rem; margin-top: .8rem; }
 .stores .button { flex: 1; text-align: center; white-space: nowrap; padding-inline: 1rem; max-width: 12rem; }

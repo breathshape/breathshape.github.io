@@ -1,4 +1,4 @@
-/* The timer pages (build.py, timer_page): on top of style.css. */
+/* The pages with a live shape (build.py, session_page): on top of style.css. */
 .timer h1 { font-size: clamp(2rem, 7.6vw, 4.25rem); }
 .timer .try { grid-template-areas: "title" "stage" "controls" "after" "what"; row-gap: .5rem; --phase: var(--in); }
 .try[data-kind=hold] { --phase: var(--hold); } .try[data-kind=out] { --phase: var(--out); }
@@ -11,6 +11,11 @@
 .stage .moving { position: absolute; inset: 0; }
 .stage .shape { will-change: transform; } /* its own layer: the blur is drawn once */
 .timer .count { font-size: 4.25rem; font-size: 22cqw; }
+/* Smaller where the app's lungs are smaller. */
+.timer .stage:not([data-shape=square]) .count { font-size: 3.25rem; font-size: 18cqw; }
+/* The countdown sits on the shape's own center, a third of the way up a triangle. */
+.timer .stage[data-shape=triangle] .center { padding-top: 26%; }
+.timer .stage[data-shape=down] .center { padding-bottom: 26%; }
 .dot { fill: #fff; } .core { fill: currentColor; }
 
 .controls { grid-area: controls; display: grid; justify-items: center; align-content: start; gap: .5rem; margin-top: .75rem; }
@@ -32,6 +37,7 @@
 .lengths input:checked + span { box-shadow: inset 0 0 0 2px var(--violet); background: #211f3a; }
 .lengths input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 4px; }
 .timer .stop { grid-area: auto; }
+p.before { color: var(--soft); }
 .round { color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .after { grid-area: after; justify-self: center; text-align: center; scroll-margin-bottom: 1rem; }

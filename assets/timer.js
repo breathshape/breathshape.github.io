@@ -1,7 +1,7 @@
-// A timed session on a pattern page, moving like one in the app: one edge per
+// A session on a pattern page, moving like one in the app: one edge per
 // part of the breath, the dot slowing into each corner, the lungs filling and
-// emptying behind the countdown (either can be switched off). It ends by itself, on a
-// full round. Pauses while the page is hidden. With reduced motion the dot
+// emptying behind the countdown (either can be switched off). With lengths to pick
+// from it ends by itself, on a full round; without, it goes on until Stop. Pauses while the page is hidden. With reduced motion the dot
 // doesn't travel: it steps from corner to corner, and the lungs step with it.
 (() => {
   const script = document.currentScript;
@@ -14,10 +14,12 @@
   // button tapped. One random ID per page load, kept only here in memory, so
   // the four can be put together; no cookies, nothing stored. Only the live
   // site sends (not a preview), and never robots. ?test=1 marks our own visits.
+  // Only on a timer page, which gives the key: the privacy policy says so. The
+  // others count store taps alone, in the page itself (CLICK_JS in build.py).
   const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => (b + 256).toString(16).slice(1)).join('');
   function count(event, properties) {
     try {
-      if (location.hostname !== script.dataset.host || navigator.webdriver || /bot|crawl|spider/i.test(ua)) return;
+      if (!script.dataset.key || location.hostname !== script.dataset.host || navigator.webdriver || /bot|crawl|spider/i.test(ua)) return;
       fetch('https://us.i.posthog.com/i/v0/e/', {
         method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
         body: JSON.stringify({ api_key: script.dataset.key, event, distinct_id: id,
@@ -43,13 +45,13 @@
   const stage = $('.stage');
   const phases = JSON.parse(stage.dataset.phases);
   const edges = [...stage.querySelectorAll('.track')];
-    const [section, word, secs, lengths, start, stop, round, after, did, line] =
-    ['.try', '.word', '.count', '.lengths', '.start', '.stop', '.round', '.after', '.did', '.line'].map((c) => $(c));
+  const [section, word, secs, before, start, stop, round, after, did, line] =
+    ['.try', '.word', '.count', '.before', '.start', '.stop', '.round', '.after', '.did', '.line'].map((c) => $(c));
   const [lungs, lungLine, lungSwitch, countSwitch] = ['.lungs', '#lung-line', '.show-lungs', '.show-count'].map((c) => $(c));
   const unit = Number(lungs.dataset.unit);
   const lap = phases.reduce((t, p) => t + p.s, 0);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let t0 = 0, frame = 0, phase = -1, hiddenAt = 0, lock = null, minutes = 1, rounds = 0;
+  let t0 = 0, frame = 0, phase = -1, hiddenAt = 0, lock = null, minutes = 0, rounds = 0;
 
   const keepAwake = async () => {
     try {
@@ -61,7 +63,9 @@
   // How far along its edge the dot is, [t] of the way through the part in time:
   // over 0.2 seconds at each end it slows to a stop on the corner and picks up
   // again (walkedAlong in the app's breathing_pattern.dart).
+  // A circle has no corners, and the dot keeps one speed.
   function walked(i, t) {
+    if (stage.dataset.shape === 'circle') return t;
     const e = Math.min(0.2 / phases[i].s, 1 / 6), speed = 1 / (1 - e);
     if (t < e) return speed * t * t / (2 * e);
     if (t > 1 - e) return 1 - speed * (1 - t) * (1 - t) / (2 * e);
@@ -107,7 +111,7 @@
       phase = i;
       word.textContent = phases[i].w;
       section.dataset.kind = phases[i].k;
-      round.textContent = `Round ${Math.floor(t / lap) + 1} of ${rounds}`;
+      round.textContent = `Round ${Math.floor(t / lap) + 1}` + (minutes ? ` of ${rounds}` : '');
     }
     const part = into / phases[i].s;
     place(i, still.matches ? 0 : walked(i, part));
@@ -117,11 +121,11 @@
   }
 
   function begin() {
-    minutes = Number($('input:checked', lengths).value);
-    rounds = Math.ceil(minutes * 60 / lap); // the round under way is finished
+    minutes = Number($('input:checked', before)?.value ?? 0);
+    rounds = minutes ? Math.ceil(minutes * 60 / lap) : Infinity; // the round under way is finished
     phase = -1; t0 = performance.now();
     section.classList.add('running');
-    start.hidden = lengths.hidden = line.hidden = true;
+    start.hidden = before.hidden = line.hidden = true;
     after.classList.remove('done');
     stop.hidden = round.hidden = false;
     did.textContent = '';
@@ -136,7 +140,7 @@
     const done = finished ? rounds : Math.floor((performance.now() - t0) / 1000 / lap);
     section.classList.remove('running');
     stop.hidden = round.hidden = true;
-    start.hidden = lengths.hidden = false;
+    start.hidden = before.hidden = false;
     start.textContent = 'Go again';
     delete section.dataset.kind;
     word.textContent = '';
